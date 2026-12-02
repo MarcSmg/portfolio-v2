@@ -16,7 +16,7 @@ const NavLink = ({children, url, styles}: NavLinkProps) => {
     <a onClick={(e) => handleScrollIntoView(e, url)} className={` relative py-1`} href={url}>
       <OriginButtonPrimary style={{background: "transparent"}} className={` h-full px-4`} >
 
-        <span className="relative px-1 py-2 flex gap-2 items-center justify-center">
+        <span className="relative px-1 py-2 flex gap-2 items-center justify-center transition-colors hover:text-accent-content">
           {children}
         </span>
       </OriginButtonPrimary>

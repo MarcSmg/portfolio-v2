@@ -7,9 +7,10 @@ interface BlurTextEffectProps {
   children: string;
   className?: string;
   delay?: number;
+  duration?: number;
 }
 
-export const BlurTextEffect: React.FC<BlurTextEffectProps> = ({ children, className = '', delay = 0 }) => {
+export const BlurTextEffect: React.FC<BlurTextEffectProps> = ({ children, className = '', delay = 0, duration = 0.1 }) => {
   const containerRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export const BlurTextEffect: React.FC<BlurTextEffectProps> = ({ children, classN
     const tween = gsap.fromTo(chars, { opacity: 0, y: 8 }, {
       opacity: 1,
       y: 0,
-      duration: 0.2,
+      duration,
       ease: 'power2.out',
       stagger: 0.012,
       delay,

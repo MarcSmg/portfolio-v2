@@ -35,7 +35,7 @@ const ProjectCard = ({ project, onOpenDetails, isContainerVisible }: ProjectProp
           w-full h-full
           bg-ui-surface border border-brand-muted p-5  rounded-2xl
           shadow-brand-emphasis
-          hover:-translate-y-1/ hover:shadow-lg/90 transition-all duration-300
+          hover:-translate-y-1/ transition-all duration-300
           `}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}

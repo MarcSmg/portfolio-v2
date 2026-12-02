@@ -16,22 +16,25 @@ const About = () => {
       <SectionTitle plain="About" highlight="Me"/>
 
       <div className="relative flex h-screen">
-        <div className="sticky top-0 flex justify-center items-center h-dvh overflow-visible">
+        <div ref={ref} className="sticky top-0 flex justify-center items-center h-dvh overflow-visible">
 
-          <div ref={ref} className={`max-w-300 text-justify`}>
+          <div className={`max-w-300 text-justify`}>
             {isVisible && (
               <>
-                <p className="font-normal text-lg lg:text-3xl leading-relaxed mb-6">
-                  <BlurTextEffect delay={0}>{aboutContent.education}</BlurTextEffect>
+                <p className="font-normal text-lg leading-relaxed mb-6">
+                  <BlurTextEffect delay={0}>{aboutContent.role}</BlurTextEffect>
                 </p>
-                <p className="font-normal text-lg lg:text-3xl leading-relaxed mb-6">
-                  <BlurTextEffect delay={0.15}>{aboutContent.background}</BlurTextEffect>
+                <BlurTextEffect delay={0.1} className="text-brand text-xl">Engineering & Leadership</BlurTextEffect>
+                <p className="font-normal text-lg leading-relaxed mb-6">
+                  <BlurTextEffect delay={0.2}>{aboutContent.engineering}</BlurTextEffect>
                 </p>
-                <p className="font-normal text-lg lg:text-3xl leading-relaxed mb-6">
-                  <BlurTextEffect delay={0.3}>{aboutContent.interests}</BlurTextEffect>
+                <BlurTextEffect delay={0.3} className="text-brand text-xl">Applied AI & Research</BlurTextEffect>
+                <p className="font-normal text-lg leading-relaxed mb-6">
+                  <BlurTextEffect delay={0.4}>{aboutContent.research}</BlurTextEffect>
                 </p>
-                <p className="font-normal text-lg leading-relaxed">
-                  <BlurTextEffect delay={0.45}>{aboutContent.objective}</BlurTextEffect>
+                <BlurTextEffect delay={0.5} className="text-brand text-xl">Products & Projects</BlurTextEffect>
+                <p className="font-normal text-lg leading-relaxed mb-6">
+                  <BlurTextEffect delay={0.6}>{aboutContent.projects}</BlurTextEffect>
                 </p>
               </>
             )}

@@ -20,7 +20,7 @@ const Hero = () => {
       <div className="flex flex-col justify-center items-center">
         <div className=" flex flex-col mb-10 justify-center items-center text-center lg:text-left lg:items-start">
           <BlurText
-            className="mb-8 w-fit text-[2.8rem] max-sm:text-[2.5rem] lg:text-6xl font-semibold bg-linear-to-r from-brand to-brand-emphasis text-transparent bg-clip-text"  
+            className="mb-8 w-fit text-[2.8rem] max-sm:text-[2.5rem] lg:text-6xl font-semibold text-brand"  
             text={ heroContent.name }
             delay={200}
             animateBy="words"

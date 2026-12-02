@@ -1,8 +1,8 @@
 export type AboutContent = {
-    education: string;
-    background: string;
-    interests: string;
-    objective: string;
+    role: string;
+    engineering: string;
+    projects: string;
+    research: string;
 };
 
 export type ContactContent = {

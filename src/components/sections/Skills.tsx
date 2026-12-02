@@ -20,7 +20,7 @@ const Skills = () => {
   return (
     <section id="skills" className=" flex flex-col w-full mb-100 ">
 
-      {/* <RadialLayout skills={skillsContent.languages} /> */}
+      <RadialLayout skills={skillsContent.languages} />
 
       <SectionTitle plain="Tools &" highlight="Skills"/>
       <div className="flex flex-col p-3">

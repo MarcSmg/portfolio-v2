@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ProjectContent } from "../../content/types";
 import { useContent } from "../../context/ContentContext";
 import ProjectCard from "../project/ProjectCard";
@@ -14,14 +14,15 @@ const Projects = () => {
   const projectsContent = content.projectsContent;
 
   const [activeProject, setActiveProject] = useState<string>("");
+  console.log(activeProject)
 
   const { ref, isVisible } = useInView(0);
 
   return (
-    <section id="projects" className=" flex flex-col mb-40 scroll-m-10 md:mb-100">
+    <section id="projects" className=" flex flex-col mb-40 scroll-m-10 md:mb-200">
       <SectionTitle plain="Recent" highlight="Projects" />
       <AnimatePresence>
-        <motion.div ref={ref} className="relative flex">
+        <motion.div ref={ref} className="max-w-400 relative flex">
           {/* <MagicBento
           className="overflow-y-auto no-scrollbar lg:grid-cols-2 gap-5 place-items-center p-2"
           enableStars={false}

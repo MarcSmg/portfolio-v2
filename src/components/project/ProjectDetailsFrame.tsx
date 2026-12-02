@@ -24,6 +24,20 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
     };
   }, [isVisible]);
 
+  useEffect(() => {
+    const handleEscKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose()
+      }
+    };
+
+    window.addEventListener('keydown', handleEscKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleEscKeyDown);
+    };
+  }, [])
+
   return <div className={`relative flex flex-col`} >
     {isVisible && (
       <>
@@ -69,14 +83,14 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             <span
               className={`
                 block h-0.5 w-4 mb-1
-              bg-white transition-transform duration-300
+              bg-ui-text transition-transform duration-300
                 rotate-45 translate-y-1
             `}
             />
             <span
               className={`
                 block h-0.5 w-4 mb-1
-              bg-white transition-transform duration-300
+              bg-ui-text transition-transform duration-300
                 -rotate-45 -translate-y-0.5
             `}
             />

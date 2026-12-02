@@ -11,7 +11,7 @@ const Contact = () => {
   const {content} = useContent();
   const contactContent = content.contactContent;
 
-  const contactLinkStyles = "bg-ui-surface w-full p-3 flex items-center justify-between gap-5 rounded-xl text-md hover:bg-brand-emphasis transition";
+  const contactLinkStyles = "bg-ui-surface w-full p-3 flex items-center justify-between gap-5 rounded-xl text-md hover:bg-brand-emphasis hover:text-accent-content transition";
 
   return (
     <section id="contact" className="w-full mb-10">
