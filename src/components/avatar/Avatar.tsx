@@ -11,7 +11,7 @@ import Image from "next/image";
 
 const Avatar = () => {
     const {content} = useContent();
-    const contactContent = content.contactContent;
+    const {contactContent} = content;
     const contactLinkStyles = "relative flex flex-col items-center justify-center items-center gap-2 p-2 border-1 border-brand-muted rounded-full before:absolute before:inset-10 before:rounded-full before:bg-accent/80 before:opacity-0 before:transition-all hover:before:opacity-100 hover:before:inset-0 duration-100"
 
     const {ref, isVisible} = useInView();
@@ -30,7 +30,7 @@ const Avatar = () => {
       
       <ContactLink styles="relative px-3 py-3 flex items-center justify-between gap-2 before:absolute before:inset-10 before:rounded-lg before:bg-accent/80 before:opacity-0 before:transition-all hover:before:opacity-100 hover:before:inset-0 duration-100" url={contactContent.email}>
         
-        <MdMail className="fill-white relative size-6"/>
+        <MdMail className="relative size-6"/>
         <span className="relative">dossagaby@gmail.com</span> 
 
       </ContactLink>
@@ -46,7 +46,7 @@ const Avatar = () => {
         </ContactLink>
 
         <ContactLink styles={`${contactLinkStyles} p-3`} url={contactContent.whatsapp}>
-          <FaWhatsapp className="fill-white relative size-6"/>
+          <FaWhatsapp className="relative size-6"/>
         </ContactLink>
 
       </div>
