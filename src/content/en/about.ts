@@ -1,8 +1,8 @@
 import type { AboutContent } from "../types";
 
 export const aboutContent: AboutContent = {
-    role: "Software Engineer, Co-Founder & COO at GemmaS.",
-    engineering: "I am a full-stack software engineer and Co-Founder & COO at GemmaS, a software agency where I direct system architecture and product delivery. I specialize in building performant web applications, client software, and developer tools using TypeScript, Python, and modern cloud stacks—focusing on scalable design and intuitive user experience.",
-    research: "Alongside agency engineering, I conduct research in applied machine learning while completing my Software Engineering degree at IFRI. My current focus is on time-series forecasting and predictive modeling—utilizing Gradient-Boosted Decision Trees (LightGBM, XGBoost) and feature engineering to model complex tabular data systems.",
-    projects: "Beyond client solutions and research, I build specialized tools for niche communities—such as ChordOpus, an application designed to help musicians and guitarists explore music theory and create chord progressions. Whether architecting agency platforms or composing utility apps, I aim to ship software that solves practical problems.",
+    role: "Software Engineer, Co-Founder & Board Member at GemmaS.",
+    engineering: "At GemmaS, a software studio I co-founded, I guide system architecture and technical strategy across our SaaS products and client platforms. I build performant web applications, cross-platform software, and developer tooling with TypeScript, Python, and modern cloud stacks, with a focus on scalable design and clean user experience.",
+    research: "I'm in my final year of Software Engineering at IFRI, where my applied ML work centers on deep learning and sequence modeling. For my Bachelor's thesis, I'm building a hybrid symbolic and neural chord prediction system, and I'm now extending into 3D computer vision and spatial perception.",
+    projects: "My flagship project, ChordOpus, is an interactive guitar progression PWA that bridges music theory and AI. It combines a deterministic fretboard and voice-leading engine, MIDI tooling, and a Markov and LSTM prediction pipeline. More broadly, I build software that solves concrete, practical problems.",
 };
