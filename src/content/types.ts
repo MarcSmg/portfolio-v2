@@ -37,13 +37,24 @@ export type HeroContent = {
   summary: string;
 };
 
+export type ProjectChallenge = {
+    challenge: string;
+    resolution: string;
+};
+
 export type ProjectContent = {
     slug: string;
     name: string;
+    role?: string;
+    period?: string;
+    duration?: string;
     headline: string;
     description: string;
     problem: string;
     solution: string;
+    features?: string[];
+    highlights?: string[];
+    challenges?: ProjectChallenge[];
     tech: string[];
     endline: string;
     status: "planned" | "in-progress" | "completed";
@@ -51,7 +62,6 @@ export type ProjectContent = {
         github?: string;
         live?: string;
     };
-    
 };
 
 // export type SkillsContent = {
