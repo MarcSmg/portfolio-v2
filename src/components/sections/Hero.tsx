@@ -9,6 +9,10 @@ import BlurText from "../ui/BlurText";
 import handleDownloadResume from "@/utils/handleDownloadResume";
 import { OriginButtonPrimary } from "@/components/ui/OriginButtonPrimary";
 import { useTheme } from "@/context/ThemeContext";
+import dynamic from "next/dynamic";
+
+// WebGL only runs in the browser, so the cube is loaded client-side only
+const MDCube = dynamic(() => import("../cube/MDCube"), { ssr: false });
 
 const Hero = () => {
   const { content } = useContent();
@@ -17,7 +21,7 @@ const Hero = () => {
   const {theme} = useTheme();
 
   return (
-    <section id="hero" className=" flex flex-col justify-center items-center pt-25 gap-25 mb-40 lg:flex-row lg:px-0 lg:py-40 " >
+    <section id="hero" className="relative flex flex-col justify-center items-center pt-25 gap-25 mb-40 lg:flex-row lg:px-0 lg:py-40 " >
       <Avatar/>
       <div className="flex flex-col justify-center items-center">
         <div className=" flex flex-col mb-10 justify-center items-center text-center lg:text-left lg:items-start">
@@ -39,6 +43,9 @@ const Hero = () => {
           <AppButton onClick={handleDownloadResume} styles={` ${buttonsStyle}`} variant="secondary">Download my resume <Download color="white" className="size-8 2xl:size-5" /></AppButton>         
         </div>
       </div>
+
+      {/* The cube: sits at the bottom edge of the hero, spinning */}
+      <MDCube className="pointer-events-none absolute left-1/2 -bottom-32 size-24 -translate-x-1/2 sm:size-28" />
     </section>
   )
 }
