@@ -80,5 +80,6 @@ export type SkillsContent = {
     languages: SkillObject[];
     frontend: SkillObject[];
     backend: SkillObject[];
+    ml: SkillObject[];
     tools: SkillObject[];
 };

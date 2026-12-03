@@ -10,11 +10,11 @@ import type { SkillsContent } from "../types";
 
 export const skillsContent: SkillsContent = {
     languages: [
-        {name: "JavaScript", level: 80},
+        {name: "Python", level: 70},
         {name: "TypeScript", level: 70},
+        {name: "JavaScript", level: 80},
         {name: "HTML", level: 70},
         {name: "CSS", level: 70},
-        {name: "Python", level: 70},
         {name: "Java", level: 60},
         {name: "C", level: 70},
         {name: "C++", level: 55},
@@ -31,10 +31,14 @@ export const skillsContent: SkillsContent = {
         {name: "Laravel", level: 65},
         {name: "REST API", level: 75}
     ],
+    ml: [
+        {name: "scikit-learn"}
+    ],
     tools: [
         {name: "Git"},
         {name: "Github"},
         {name: "VS Code"},
+        {name: "Obsidian"},
         {name: "Postman"}
     ]
 };

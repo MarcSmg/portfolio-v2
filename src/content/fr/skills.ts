@@ -29,6 +29,9 @@ export const skillsContent: SkillsContent = {
         {name: "Express"},
         {name: "REST API"}
     ],
+    ml: [
+        {name: "scikit-learn"}
+    ],
     tools: [
         {name: "Git"},
         {name: "Github"},

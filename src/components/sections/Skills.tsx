@@ -4,11 +4,19 @@ import { useInView } from "@/hooks/useInVIew";
 import { useContent } from "../../context/ContentContext"
 import SkillCard from "../skill/SkillCard";
 import SectionTitle from "../ui/SectionTitle";
-import { RadialLayout } from "../skill/RadialLayout";
+import { RadialLayout, type SkillCategory } from "../skill/RadialLayout";
 
 const Skills = () => {
-  const { content } = useContent();
+  const { content, language } = useContent();
   const skillsContent = content.skillsContent;
+
+  // One category at a time on the spinner, in this order
+  const labels = language === "fr"
+    ? { languages: "Langages", frontend: "Frontend", backend: "Backend", ml: "Machine learning", tools: "Outils" }
+    : { languages: "Languages", frontend: "Frontend", backend: "Backend", ml: "Machine learning", tools: "Tools" };
+  const categories: SkillCategory[] = (["languages", "frontend", "backend", "ml", "tools"] as const)
+    .map((key) => ({ label: labels[key], skills: skillsContent[key] }))
+    .filter((c) => c.skills.length > 0);
 
   const skillsGridStyle = "grid w-full py-10 w-full py-10 gap-10 lg:grid-cols-2 2xl:grid-cols-3 pb-40";
 
@@ -20,10 +28,10 @@ const Skills = () => {
   return (
     <section id="skills" className=" flex flex-col w-full mb-100 ">
 
-      <RadialLayout skills={skillsContent.languages} />
-
       <SectionTitle plain="Tools &" highlight="Skills"/>
-      <div className="flex flex-col p-3">
+      <RadialLayout categories={categories} menuTitle={language === "fr" ? "Catégories" : "Categories"} />
+
+      {/* <div className="flex flex-col p-3">
         <div >
           <h2>Languages</h2>
           <div ref={refLanguagesContainer} className={skillsGridStyle}>
@@ -52,7 +60,7 @@ const Skills = () => {
           </div>
         </div>
 
-      </div>
+      </div> */}
     </section>
   )
 }
