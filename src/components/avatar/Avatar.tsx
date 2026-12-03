@@ -17,7 +17,7 @@ const Avatar = () => {
     const {ref, isVisible} = useInView();
 
   return (
-    <div ref={ref} className={` ${isVisible ? 'animate-fade-in-right' : ''} relative flex flex-col w-[90%] justify-center items-center gap-4 overflow-hidden px-5 py-7 opacity-0 bg-ui-surface rounded-2xl lg:w-[40%]`}>
+    <div ref={ref} className={` ${isVisible ? 'animate-fade-in-right' : ''} relative flex flex-col justify-center items-center gap-4 overflow-hidden p-2 opacity-0 bg-ui-surface border border-ui-border shadow-xl`}>
       <Noise
         patternSize={200}
         patternScaleX={1}
@@ -26,9 +26,9 @@ const Avatar = () => {
         patternAlpha={12}
       />
       
-      <Image className="relative rounded-2xl size-[80%] object-cover lg:size-80" src="/images/avatar.jpg" alt="" width={320} height={320} priority/>
+      <Image className="relative object-cover lg:size-100" src="/images/avatar.jpg" alt="" width={320} height={320} priority/>
       
-      <ContactLink styles="relative px-3 py-3 flex items-center justify-between gap-2 before:absolute before:inset-10 before:rounded-lg before:bg-accent/80 before:opacity-0 before:transition-all hover:before:opacity-100 hover:before:inset-0 duration-100" url={contactContent.email}>
+      {/* <ContactLink styles="relative px-3 py-3 flex items-center justify-between gap-2 before:absolute before:inset-10 before:rounded-lg before:bg-accent/80 before:opacity-0 before:transition-all hover:before:opacity-100 hover:before:inset-0 duration-100" url={contactContent.email}>
         
         <MdMail className="relative size-6"/>
         <span className="relative">dossagaby@gmail.com</span> 
@@ -49,7 +49,7 @@ const Avatar = () => {
           <FaWhatsapp className="relative size-6"/>
         </ContactLink>
 
-      </div>
+      </div> */}
     </div>
   )
 }
