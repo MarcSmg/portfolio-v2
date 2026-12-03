@@ -8,11 +8,13 @@ import { handleScrollIntoView } from "@/utils/handleScrollIntoView";
 import BlurText from "../ui/BlurText";
 import handleDownloadResume from "@/utils/handleDownloadResume";
 import { OriginButtonPrimary } from "@/components/ui/OriginButtonPrimary";
+import { useTheme } from "@/context/ThemeContext";
 
 const Hero = () => {
   const { content } = useContent();
   const {heroContent} = content;
-  const buttonsStyle = "flex gap-5 justify-between items-center py-5 px-5 w-full text-lg text-white font-semibold transition";
+  const buttonsStyle = "flex gap-5 justify-between items-center py-5 px-5 w-full text-lg font-semibold transition";
+  const {theme} = useTheme();
 
   return (
     <section id="hero" className=" flex flex-col justify-center items-center pt-25 gap-25 mb-40 lg:flex-row lg:px-0 lg:py-40 " >
@@ -20,9 +22,8 @@ const Hero = () => {
       <div className="flex flex-col justify-center items-center">
         <div className=" flex flex-col mb-10 justify-center items-center text-center lg:text-left lg:items-start">
           <BlurText
-            className="mb-8 w-fit text-[2.8rem] max-sm:text-[2.5rem] lg:text-6xl font-semibold text-brand"  
+            className={`mb-8 w-fit text-[2.8rem] max-sm:text-[2.5rem] lg:text-6xl font-semibold ${theme == 'dark' ? 'text-brand' : '' } `} 
             text={ heroContent.name }
-            delay={200}
             animateBy="words"
             direction="top"
           />
@@ -33,9 +34,9 @@ const Hero = () => {
     
         <div className="flex flex-col w-full gap-10 xl:flex-row">
           <a className="w-full" href="" onClick={(e) => handleScrollIntoView(e, "#projects")} >
-            <OriginButtonPrimary className={`${buttonsStyle} h-full`}>See my projects<ArrowRight className="size-8 2xl:size-5"/></OriginButtonPrimary>
+            <OriginButtonPrimary className={`${buttonsStyle} h-full`}>See my projects<ArrowRight color="white" className="size-8 2xl:size-5"/></OriginButtonPrimary>
           </a>
-          <AppButton onClick={handleDownloadResume} styles={` ${buttonsStyle}`} variant="secondary">Download my resume <Download className="size-8 2xl:size-5" /></AppButton>         
+          <AppButton onClick={handleDownloadResume} styles={` ${buttonsStyle}`} variant="secondary">Download my resume <Download color="white" className="size-8 2xl:size-5" /></AppButton>         
         </div>
       </div>
     </section>

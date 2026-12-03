@@ -57,7 +57,7 @@ const Navbar = () => {
     <nav className={`flex w-full fixed top-0 z-50 justify-center ${visible ? "animate-fade-in-down" : "animate-fade-out-up"}`}>
 
       {/* Desktop Menu */}
-      <div className="hidden items-center top-0 mt-5 px-2 py-2 rounded-xl gap-5 justify-between shadow-black shadow-lg/50 bg-ui-surface lg:flex">
+      <div className="hidden items-center top-0 mt-5 px-2 py-2 rounded-xl gap-5 justify-between shadow-lg bg-ui-surface lg:flex">
         <NavLink url="#hero"><House size={20} />Home</NavLink>
         <NavLink url="#projects"><Presentation size={20} />Projects</NavLink>
         <NavLink url="#about"><BookOpenText size={20} />About Me</NavLink>

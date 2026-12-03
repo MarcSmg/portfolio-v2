@@ -33,7 +33,7 @@ const ProjectCard = ({ project, onOpenDetails, isContainerVisible }: ProjectProp
           opacity-0
           relative overflow-hidden
           w-full h-full
-          bg-ui-surface border border-brand-muted p-5  rounded-2xl
+          bg-ui-surface border border-ui-border p-5  rounded-2xl
           shadow-brand-emphasis
           hover:-translate-y-1/ transition-all duration-300
           `}
@@ -64,7 +64,7 @@ const ProjectCard = ({ project, onOpenDetails, isContainerVisible }: ProjectProp
 
                 {project.links?.live && (
                   <a href={project.links?.live} target="_blank">
-                    <AppButton variant="primary" styles=" flex gap-1 rounded-lg text-sm font-semibold px-5 py-3 transition">Live Demo<ArrowUpRight size={20} /> </AppButton>
+                    <AppButton variant="primary" styles=" flex gap-1 rounded-lg text-sm font-semibold px-5 py-3 transition">Live Demo<ArrowUpRight color="white" size={20} /> </AppButton>
                   </a>
                 )}
 

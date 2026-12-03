@@ -185,7 +185,7 @@ const OriginButtonPrimary = React.forwardRef<HTMLButtonElement, OriginButtonProp
         aria-busy={loading || undefined}
         className={cn(
           "relative inline-flex cursor-pointer touch-manipulation select-none items-center justify-center overflow-hidden rounded-xl font-medium tracking-[-0.02em]",
-          "bg-accent text-accent-content",
+          "bg-btn-primary text-btn-primary-content",
           "transition-[color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           "disabled:pointer-events-none disabled:opacity-50",
@@ -276,7 +276,7 @@ const OriginButtonPrimary = React.forwardRef<HTMLButtonElement, OriginButtonProp
         <motion.span
           animate={{ scale: showFill && coverSize > 0 ? 1 : 0 }}
           aria-hidden
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-emphasis"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full bg-btn-primary-fill"
           initial={false}
           style={{
             height: coverSize,
@@ -286,7 +286,7 @@ const OriginButtonPrimary = React.forwardRef<HTMLButtonElement, OriginButtonProp
           }}
           transition={fillTransition}
         />
-        <span className="relative z-10 flex items-center justify-between w-full h-full">
+        <span className="relative z-10 flex items-center justify-between w-full h-full text-inherit [&_svg]:text-inherit">
           {children}
         </span>
       </motion.button>
