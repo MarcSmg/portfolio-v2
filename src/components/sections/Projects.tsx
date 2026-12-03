@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { ProjectContent } from "../../content/types";
 import { useContent } from "../../context/ContentContext";
-import ProjectCard from "../project/ProjectCard";
+import ProjectsCarousel from "../project/ProjectsCarousel";
 import { ProjectDetailsFrame } from "../project/ProjectDetailsFrame";
 import { motion, AnimatePresence } from "motion/react";
 import SectionTitle from "../ui/SectionTitle";
@@ -16,7 +16,7 @@ const Projects = () => {
   const [activeProject, setActiveProject] = useState<string>("");
   console.log(activeProject)
 
-  const { ref, isVisible } = useInView(0);
+  const { ref } = useInView(0);
 
   return (
     <section id="projects" className=" flex flex-col mb-40 scroll-m-10 md:mb-200">
@@ -35,20 +35,13 @@ const Projects = () => {
           particleCount={12}
           glowColor="71, 140, 251"
         > */}
-          <div className="grid w-full gap-4 lg:grid-cols-2 2xl:grid-cols-3">
+          <div className="w-full min-w-0">
 
-            {projectsContent.map((p: ProjectContent) => {
-              return (
-                <ProjectCard
-                  key={p.slug}
-                  project={p}
-                  onOpenDetails={() => setActiveProject(p.slug)}
-                  onCloseDetails={() => setActiveProject("")}
-                  isContainerVisible={isVisible}
-                ></ProjectCard>
-              )
-            }
-            )}
+            {/* Phones: horizontal scroller. Larger screens: stack -> ring -> wheel, driven by scroll */}
+            <ProjectsCarousel
+              projects={projectsContent}
+              onOpenDetails={(slug) => setActiveProject(slug)}
+            />
             {/* </MagicBento> */}
             {projectsContent.map((p: ProjectContent) => (
               <ProjectDetailsFrame
