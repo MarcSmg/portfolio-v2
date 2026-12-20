@@ -13,6 +13,7 @@ const MODEL_URL = '/models/MDCube.glb'
 const INK = '#14112b'
 const LINE_WIDTH = 1.6  // px
 const CREASE_DEG = 40   // faces meeting sharper than this get a line
+const SPIN_SPEED = 0.6  // cube spin, radians per second (Y axis)
 
 // 3-step gradient for cel shading
 function makeGradient() {
@@ -33,16 +34,19 @@ function InkLines({ meshes }: { meshes: THREE.Mesh[] }) {
     mat.toneMapped = false
     return new LineSegments2(new LineSegmentsGeometry(), mat)
   }, [])
-  const lineRef = useRef<LineSegments2>(null)
   const tmpRef = useRef({ cam: new THREE.Vector3(), inv: new THREE.Matrix4(), v: new THREE.Vector3(), last: '' })
 
   useEffect(() => () => { line.geometry.dispose(); line.material.dispose() }, [line])
 
   useFrame(({ camera, size }) => {
-    const line = lineRef.current
-    if (!line) return
     const tmp = tmpRef.current
-    line.material.resolution.set(size.width, size.height)
+    // `resolution` is exposed as an accessor on three's own LineMaterial but only as a
+    // uniform on three-stdlib's copy (which the bundler can resolve to via drei).
+    const mat = line.material as LineMaterial & {
+      uniforms?: { resolution?: { value: THREE.Vector2 } }
+    }
+    if (mat.resolution) mat.resolution.set(size.width, size.height)
+    else mat.uniforms?.resolution?.value.set(size.width, size.height)
     tmp.inv.copy(line.matrixWorld).invert()
     tmp.cam.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(tmp.inv)
     const sig = tmp.cam.toArray().map(x => x.toFixed(4)).join()
@@ -60,7 +64,7 @@ function InkLines({ meshes }: { meshes: THREE.Mesh[] }) {
     if (arr.length) line.geometry.setPositions(arr)
   })
 
-  return <primitive object={line} ref={lineRef} />
+  return <primitive object={line} />
 }
 
 // Attaches children to an object inside the loaded scene, so they follow its animation
@@ -77,33 +81,37 @@ function Model() {
   const gltf = useGLTF(MODEL_URL)
   const gradient = useMemo(() => makeGradient(), [])
 
-  const { meshes, parent, fit } = useMemo(() => {
+  const { meshes, parent, fit, scene } = useMemo(() => {
+    // useGLTF caches by URL, so every <MDCube> on the page shares the same gltf.scene.
+    // Clone it per instance — otherwise each mount steals the object from whichever
+    // other cube attached it first (an Object3D can only have one parent).
+    const scene = gltf.scene.clone(true)
+    scene.updateMatrixWorld(true)
     const list: THREE.Mesh[] = []
-    gltf.scene.updateMatrixWorld(true)
-    gltf.scene.traverse(o => { if ((o as THREE.Mesh).isMesh) list.push(o as THREE.Mesh) })
+    scene.traverse(o => { if ((o as THREE.Mesh).isMesh) list.push(o as THREE.Mesh) })
     list.forEach(m => {
       fixWinding(m.geometry)
       const src = m.material as THREE.MeshStandardMaterial
       m.material = new THREE.MeshToonMaterial({
-        color: src.color, map: src.map, gradientMap: gradient,
+        color: src.color, gradientMap: gradient,
+        ...(src.map ? { map: src.map } : {}),
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
       })
     })
-    const sphere = new THREE.Box3().setFromObject(gltf.scene).getBoundingSphere(new THREE.Sphere())
-    return { meshes: list, parent: list[0]?.parent ?? gltf.scene, fit: 1.6 / (sphere.radius || 1) }
+    const sphere = new THREE.Box3().setFromObject(scene).getBoundingSphere(new THREE.Sphere())
+    return { meshes: list, parent: list[0]?.parent ?? scene, fit: 1.6 / (sphere.radius || 1), scene }
   }, [gltf, gradient])
 
-  const mixer = useMemo(() => new THREE.AnimationMixer(gltf.scene), [gltf])
-  useEffect(() => {
-    const actions = gltf.animations.map(clip => mixer.clipAction(clip).play())
-    return () => { actions.forEach(a => a.stop()) }
-  }, [gltf, mixer])
-  useFrame((_, dt) => mixer.update(dt))
+  const groupRef = useRef<THREE.Group>(null)
+  useFrame((_, dt) => {
+    const g = groupRef.current
+    if (g) g.rotation.y += dt * SPIN_SPEED
+  })
 
   return (
-    <group scale={fit}>
+    <group ref={groupRef} scale={fit}>
       <Center>
-        <primitive object={gltf.scene} />
+        <primitive object={scene} />
       </Center>
       <Attach target={parent}>
         <InkLines meshes={meshes} />
