@@ -44,7 +44,14 @@ const Navbar = () => {
   }, [open]);
 
   useEffect(() => {
+    // Only the desktop nav (lg:flex) auto-hides on scroll-down; on mobile it stays put.
+    const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
+
     const handleScroll = () => {
+      if (!isDesktop()) {
+        setVisible(true);
+        return;
+      }
       if (isThrottled.current) return;
       isThrottled.current = true;
       setTimeout(() => {
@@ -108,7 +115,7 @@ const Navbar = () => {
                 className="w-full text-center py-10"
               >
                 <a
-                  className="flex gap-4 items-center text-2xl font-semibold text-white hover:text-brand transition-colors duration-200"
+                  className="flex gap-4 items-center text-2xl font-semibold text-white [&_svg]:text-white [&_svg_*]:text-white hover:text-brand hover:[&_svg]:text-brand hover:[&_svg_*]:text-brand transition-colors duration-200"
                   href=""
                   onClick={(e) => handleLinkClick(e, href)}
                 >
