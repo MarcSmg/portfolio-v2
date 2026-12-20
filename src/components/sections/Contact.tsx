@@ -7,6 +7,7 @@ import Icon from "../ui/Icon";
 import { FaLinkedin } from "react-icons/fa";
 import ScrollFloat from "../ui/ScrollFloat";
 import MDCube from "../cube/MDCube";
+import Noise from "../ui/Noise";
 
 const contactLabels = {
   en: { mail: "Send me a mail", linkedin: "Let's connect on LinkedIn", github: "My GitHub profile", whatsapp: "WhatsApp" },
@@ -21,7 +22,14 @@ const Contact = () => {
   const contactLinkStyles = "bg-ui-surface-dark w-full p-3 w-full flex items-center justify-between gap-5 rounded-xl text-md hover:bg-brand-emphasis hover:text-accent-content transition";
 
   return (
-    <section id="contact" className="dark flex flex-col justify-center min-h-[90dvh] bg-ui-dark rounded-2xl px-5 md:px-5 lg:px-20 py-20 w-full mb-5">
+    <section id="contact" className="dark relative flex flex-col justify-center min-h-[90dvh] bg-ui-dark rounded-2xl px-5 md:px-5 lg:px-20 py-20 w-full mb-2 md:mb-5">
+      <Noise
+        patternSize={400}
+        patternScaleX={1}
+        patternScaleY={1}
+        patternRefreshInterval={2}
+        patternAlpha={12}
+      />
       <div className="flex">
         <ScrollFloat containerClassName="flex flex-col gap-1 lg:text-[4.6rem]">{contactContent.callToAction.question}<span className="mb-10 text-brand inline-block w-fit">{contactContent.callToAction.action}</span></ScrollFloat>
       </div>
