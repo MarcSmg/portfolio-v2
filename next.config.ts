@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   reactCompiler: true,
+  allowedDevOrigins: ['10.64.37.176'],
+  images: {
+    qualities: [75, 90, 100],
+  },
 };
-
-module.exports = {
-  allowedDevOrigins: ['192.168.100.80'],
-}
 
 export default nextConfig;

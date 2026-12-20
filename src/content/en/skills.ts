@@ -32,7 +32,8 @@ export const skillsContent: SkillsContent = {
         {name: "REST API", level: 75}
     ],
     ml: [
-        {name: "scikit-learn"}
+        {name: "scikit-learn"},
+        {name: "PyTorch"}
     ],
     tools: [
         {name: "Git"},

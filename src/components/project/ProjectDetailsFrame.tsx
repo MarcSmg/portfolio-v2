@@ -2,14 +2,21 @@
 
 import type { ProjectContent } from "@/content/types"
 import { useEffect } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
+import { useTheme } from "@/context/ThemeContext";
+import { useContent } from "@/context/ContentContext";
+import ProjectImage from "./ProjectImage";
 
 type ProjectDetailsProps = {
   project: ProjectContent;
   isVisible: boolean;
   onClose: () => void;
 }
+
+const detailsLabels = {
+  en: { role: "Role", period: "Period", duration: "Duration", why: "# The Why", product: "# The Product", features: "# Features", highlights: "# Highlights", challenges: "# Challenges", solution: "Solution: ", close: "Close project details" },
+  fr: { role: "Rôle", period: "Période", duration: "Durée", why: "# Pourquoi", product: "# Le produit", features: "# Fonctionnalités", highlights: "# Points forts", challenges: "# Défis", solution: "Solution : ", close: "Fermer les détails du projet" },
+};
 
 export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDetailsProps) => {
 
@@ -38,6 +45,12 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
     };
   }, [])
 
+  const {theme} = useTheme();
+  const { language } = useContent();
+  const labels = detailsLabels[language];
+
+  const accentTextStyle = `${theme == 'light' ? 'text-accent' : 'text-brand'}`
+
   return <div className={`relative flex flex-col`} >
     {isVisible && (
       <>
@@ -60,7 +73,7 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
           className={`
             fixed inset-0 my-5 mx-5 flex flex-col z-70 px-5 py-10
             rounded-2xl
-            shadow-lg/50 bg-linear-to-r from-brand-muted from-[-150%] via-ui-surface-dark via-10% to-ui-surface
+            shadow-lg/50 bg-ui-surface-dark
             //md:inset-20 md:px-20
           `}
         >
@@ -70,14 +83,14 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             className={`
               absolute top-5 right-5
               flex flex-col items-center justify-center z-50
-              size-10 cursor-pointer 
-              bg-ui-surface rounded-full
-              hover:bg-brand-muted/50
+              size-8 cursor-pointer 
+              rounded-full
+              hover:bg-ui-surface
               focus:outline-none focus-visible:ring focus-visible:ring-zinc-500
               transition-all duration-200
               `
             }
-            aria-label="Close project details"
+            aria-label={labels.close}
             onClick={onClose}
           >
             <span
@@ -96,7 +109,11 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             />
           </button>
 
-          <div className="flex flex-col text-justify overflow-auto no-scrollbar scroll-smooth">
+          <div
+            data-lenis-prevent
+            className="flex flex-col [box-shadow:inset_0_24px_48px_var(--color-ui-surface-dark),inset_0_-24px_48px_var(--color-ui-surface-dark)] text-justify overflow-auto no-scrollbar scroll-smooth"
+          >
+
             <h1 className="text-left mb-5">{project.name}</h1>
             <h3 className="text-left mb-10">{project.headline}</h3>
 
@@ -104,19 +121,19 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
               <div className="flex flex-col gap-4 mb-10 text-left text-sm sm:flex-row sm:flex-wrap sm:gap-10">
                 {project.role && (
                   <div>
-                    <span className="block text-brand font-bold">Role</span>
-                    <span className="text-ui-text/80">{project.role}</span>
+                    <span className={`block ${accentTextStyle} font-bold`}>{labels.role}</span>
+                    <span className={`text-ui-text/80`}>{project.role}</span>
                   </div>
                 )}
                 {project.period && (
                   <div>
-                    <span className="block text-brand font-bold">Period</span>
+                    <span className={`block ${accentTextStyle} font-bold`}>{labels.period}</span>
                     <span className="text-ui-text/80">{project.period}</span>
                   </div>
                 )}
                 {project.duration && (
                   <div>
-                    <span className="block text-brand font-bold">Duration</span>
+                    <span className={`block ${accentTextStyle} font-bold`}>{labels.duration}</span>
                     <span className="text-ui-text/80">{project.duration}</span>
                   </div>
                 )}
@@ -124,21 +141,21 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             )}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="relative //self-center shrink-0 justify-center w-full rounded-lg overflow-hidden aspect-video mb-10">
-                <Image src={`/images/projects/${project.slug}/preview.png`} alt={project.name} fill className={`object-cover rounded-lg`} sizes="(max-width: 1024px) 100vw, 500px" />
+                <ProjectImage project={project} file="preview.png" className="object-cover rounded-lg" sizes="(max-width: 767px) 100vw, 50vw" />
               </div>
               <div className="relative //self-center shrink-0 justify-center w-full rounded-lg overflow-hidden aspect-video mb-10">
-                <Image src={`/images/projects/${project.slug}/image-1.png`} alt={project.name} fill className={`object-cover rounded-lg`} sizes="(max-width: 1024px) 100vw, 500px" />
+                <ProjectImage project={project} file="image-1.png" className="object-cover rounded-lg" sizes="(max-width: 767px) 100vw, 50vw" />
               </div>
             </div>
             <p className="mb-5">{project.description}</p>
-            <h3 className="font-bold mb-5"># The Why</h3>
+            <h3 className="font-bold mb-5">{labels.why}</h3>
             <p className="mb-5">{project.problem}</p>
-            <h3 className="font-bold mb-5"># The Product</h3>
+            <h3 className="font-bold mb-5">{labels.product}</h3>
             <p className="mb-5">{project.solution}</p>
 
             {project.features && project.features.length > 0 && (
               <>
-                <h3 className="font-bold mb-5"># Features</h3>
+                <h3 className="font-bold mb-5">{labels.features}</h3>
                 <ul className="list-disc pl-5 mb-5 space-y-2 text-left">
                   {project.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
@@ -147,7 +164,7 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
 
             {project.highlights && project.highlights.length > 0 && (
               <>
-                <h3 className="font-bold mb-5"># Highlights</h3>
+                <h3 className="font-bold mb-5">{labels.highlights}</h3>
                 <ul className="list-disc pl-5 mb-5 space-y-2 text-left">
                   {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
                 </ul>
@@ -156,13 +173,13 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
 
             {project.challenges && project.challenges.length > 0 && (
               <>
-                <h3 className="font-bold mb-5"># Challenges</h3>
+                <h3 className="font-bold mb-5">{labels.challenges}</h3>
                 <div className="flex flex-col gap-5 mb-5">
                   {project.challenges.map(({ challenge, resolution }) => (
                     <div key={challenge}>
                       <p className="font-semibold mb-1">{challenge}</p>
                       <p className="text-ui-text/80">
-                        <span className="text-brand font-semibold">Solution: </span>
+                        <span className={` ${accentTextStyle} font-semibold`}>{labels.solution}</span>
                         {resolution}
                       </p>
                     </div>
@@ -172,7 +189,6 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             )}
 
             <p className="mb-5">{project.endline}</p>
-
           </div>
 
         </motion.div>
