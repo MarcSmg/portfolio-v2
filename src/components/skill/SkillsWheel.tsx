@@ -37,7 +37,7 @@ const EXIT_SPIN_VH = 120;        // page scroll (vh) for the full turn a ring ma
 const TRANSITION_VH = 100;      // extra page scroll (vh) for the snake between two rings
 const SMOOTHING_MS = 90;        // follow-lag behind the scroll position
 const RADIUS = 0.36;            // ring radius as a share of the stage's smaller side
-const ICON_SIZE = 24;           // base Icon size (Tailwind units, 24 = 6rem)
+const ICON_SIZE = 20;           // base Icon size (Tailwind units, 24 = 6rem)
 const MIN_SCALE = 0.14;         // ring: scale on the far side
 const MAX_SCALE = 1.25;         // ring: scale at the focus point
 const FALLOFF = 3;              // ring: higher = size drops faster away from the focus
