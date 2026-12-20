@@ -22,7 +22,7 @@ const Contact = () => {
   const contactLinkStyles = "bg-ui-surface-dark w-full p-3 w-full flex items-center justify-between gap-5 rounded-xl text-md hover:bg-brand-emphasis hover:text-accent-content transition";
 
   return (
-    <section id="contact" className="dark relative flex flex-col justify-center min-h-[90dvh] bg-ui-dark rounded-2xl px-5 md:px-5 lg:px-20 py-20 w-full mb-2 md:mb-5">
+    <section id="contact" className="dark relative flex flex-col justify-center min-h-[90dvh] bg-ui-dark rounded-2xl px-5 py-5 md:px-5 lg:px-20 md:py-20 w-full mb-2 md:mb-5">
       <Noise
         patternSize={400}
         patternScaleX={1}
