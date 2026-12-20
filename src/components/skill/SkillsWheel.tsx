@@ -30,7 +30,7 @@ interface SkillsWheelProps {
 // Everything is computed from the scroll position, so scrolling back up replays it
 // in reverse.
 
-const SCROLL_PER_SKILL_VH = 80; // page scroll (vh) to turn a ring by one skill
+const SCROLL_PER_SKILL_VH = 60; // page scroll (vh) to turn a ring by one skill
 const HOLD_VH = 40;             // page scroll (vh) a ring stays still on its first and on its last skill
 const ARRIVAL_SPIN_VH = 120;     // page scroll (vh) for the chain's turn around the ring after the S
 const EXIT_SPIN_VH = 120;        // page scroll (vh) for the full turn a ring makes, fading out, before the next S
