@@ -10,6 +10,18 @@ import {
 } from "motion/react"
 
 import { cn } from "@/lib/utils"
+import { useIsLargeScreen } from "@/hooks/isLargeScreen"
+
+// filter: blur() forces a software re-rasterize of the element on every animation frame —
+// unlike opacity/transform, the compositor can't just handle it on the GPU. TextAnimate runs
+// one of these per word/character, all animating at once, which is cheap enough on desktop
+// but visibly laggy on mobile hardware. Swap blur variants for an equivalent that only
+// animates opacity/transform on small screens.
+const blurFallback: Partial<Record<AnimationVariant, AnimationVariant>> = {
+  blurIn: "fadeIn",
+  blurInUp: "slideUp",
+  blurInDown: "slideDown",
+}
 
 type AnimationType = "text" | "word" | "character" | "line"
 type AnimationVariant =
@@ -344,6 +356,8 @@ const TextAnimateBase = ({
   ...props
 }: TextAnimateProps) => {
   const MotionComponent = motionElements[Component]
+  const isLargeScreen = useIsLargeScreen()
+  const effectiveAnimation = !isLargeScreen && blurFallback[animation] ? blurFallback[animation] : animation
 
   let segments: string[] = []
   switch (by) {
@@ -384,26 +398,26 @@ const TextAnimateBase = ({
         },
         item: variants,
       }
-    : animation
+    : effectiveAnimation
       ? {
           container: {
-            ...defaultItemAnimationVariants[animation].container,
+            ...defaultItemAnimationVariants[effectiveAnimation].container,
             show: {
-              ...defaultItemAnimationVariants[animation].container.show,
+              ...defaultItemAnimationVariants[effectiveAnimation].container.show,
               transition: {
                 delayChildren: delay,
                 staggerChildren: duration / segments.length,
               },
             },
             exit: {
-              ...defaultItemAnimationVariants[animation].container.exit,
+              ...defaultItemAnimationVariants[effectiveAnimation].container.exit,
               transition: {
                 staggerChildren: duration / segments.length,
                 staggerDirection: -1,
               },
             },
           },
-          item: defaultItemAnimationVariants[animation].item,
+          item: defaultItemAnimationVariants[effectiveAnimation].item,
         }
       : { container: defaultContainerVariants, item: defaultItemVariants }
 
