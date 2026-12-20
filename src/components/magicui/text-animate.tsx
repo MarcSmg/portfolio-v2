@@ -155,7 +155,7 @@ const defaultItemAnimationVariants: Record<
   blurIn: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: "blur(10px)" },
+      hidden: { opacity: 0, filter: "blur(5px)" },
       show: {
         opacity: 1,
         filter: "blur(0px)",
@@ -165,7 +165,7 @@ const defaultItemAnimationVariants: Record<
       },
       exit: {
         opacity: 0,
-        filter: "blur(10px)",
+        filter: "blur(5px)",
         transition: { duration: 0.3 },
       },
     },
@@ -173,7 +173,7 @@ const defaultItemAnimationVariants: Record<
   blurInUp: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: "blur(10px)", y: 20 },
+      hidden: { opacity: 0, filter: "blur(5px)", y: 20 },
       show: {
         opacity: 1,
         filter: "blur(0px)",
@@ -186,7 +186,7 @@ const defaultItemAnimationVariants: Record<
       },
       exit: {
         opacity: 0,
-        filter: "blur(10px)",
+        filter: "blur(5px)",
         y: 20,
         transition: {
           y: { duration: 0.3 },
@@ -199,7 +199,7 @@ const defaultItemAnimationVariants: Record<
   blurInDown: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: "blur(10px)", y: -20 },
+      hidden: { opacity: 0, filter: "blur(5px)", y: -20 },
       show: {
         opacity: 1,
         filter: "blur(0px)",
