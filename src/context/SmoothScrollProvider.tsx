@@ -22,6 +22,13 @@ function LenisTicker() {
     // doesn't catch this: their own box size stays pinned to the viewport even as
     // scrollHeight grows, so it never fires. Instead just compare scrollHeight every frame
     // (already running, via the ticker below) and resize Lenis when it actually changes.
+    //
+    // On mobile, scrollHeight also wobbles by the address-bar's height as it collapses/
+    // expands during scroll (most sections size themselves with 100vh/h-screen) — calling
+    // lenis.resize() on every such wobble was itself causing a visible reposition right when
+    // you reverse direction (the moment the toolbar tends to toggle). Only resync Lenis once
+    // the change is bigger than that wobble, i.e. an actual content height change.
+    const TOOLBAR_WOBBLE_PX = 150;
     let lastHeight = document.documentElement.scrollHeight;
 
     const update = (time: number) => {
@@ -29,7 +36,7 @@ function LenisTicker() {
       lenis.raf(time * 1000);
 
       const height = document.documentElement.scrollHeight;
-      if (height !== lastHeight) {
+      if (Math.abs(height - lastHeight) > TOOLBAR_WOBBLE_PX) {
         lastHeight = height;
         lenis.resize();
       }

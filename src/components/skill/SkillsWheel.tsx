@@ -244,7 +244,17 @@ export const SkillsWheel = ({ categories, menuTitle = 'Categories' }: SkillsWhee
         raf = requestAnimationFrame(frame);
       }
     };
-    const onResize = () => { measure(); readScroll(); y = target; render(); };
+    // Mobile browsers fire 'resize' when the address bar collapses/expands on scroll —
+    // height-only changes under this threshold are that toolbar wobble, not a real resize,
+    // and re-measuring for them is what was causing the reposition-on-scroll bug.
+    const RESIZE_WOBBLE_PX = 150;
+    let lastW = window.innerWidth, lastH = window.innerHeight;
+    const onResize = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      if (w === lastW && Math.abs(h - lastH) < RESIZE_WOBBLE_PX) return;
+      lastW = w; lastH = h;
+      measure(); readScroll(); y = target; render();
+    };
 
     measure();
     readScroll();
@@ -288,9 +298,9 @@ export const SkillsWheel = ({ categories, menuTitle = 'Categories' }: SkillsWhee
             <div
               ref={el => { wheelRefs.current[c] = el; }}
               className="relative w-full"
-              style={{ height: `calc(100vh + ${Math.max(cat.skills.length - 1, 0) * SCROLL_PER_SKILL_VH + 2 * HOLD_VH + (c > 0 ? ARRIVAL_SPIN_VH : 0) + (c < count - 1 ? EXIT_SPIN_VH : 0)}vh)` }}
+              style={{ height: `calc(100svh + ${Math.max(cat.skills.length - 1, 0) * SCROLL_PER_SKILL_VH + 2 * HOLD_VH + (c > 0 ? ARRIVAL_SPIN_VH : 0) + (c < count - 1 ? EXIT_SPIN_VH : 0)}svh)` }}
             >
-              <div ref={el => { stageRefs.current[c] = el; }} className="sticky top-0 h-screen w-full overflow-hidden">
+              <div ref={el => { stageRefs.current[c] = el; }} className="sticky top-0 h-svh w-full overflow-hidden">
                 {cat.skills.map((skill, i) => (
                   <div
                     key={skill.name}
@@ -327,7 +337,7 @@ export const SkillsWheel = ({ categories, menuTitle = 'Categories' }: SkillsWhee
 
             {/* Room for the snake down to the next ring */}
             {c < count - 1 && (
-              <div ref={el => { gapRefs.current[c] = el; }} style={{ height: `${TRANSITION_VH}vh` }} aria-hidden />
+              <div ref={el => { gapRefs.current[c] = el; }} style={{ height: `${TRANSITION_VH}svh` }} aria-hidden />
             )}
           </Fragment>
         );

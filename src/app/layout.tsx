@@ -75,10 +75,10 @@ export default function RootLayout({
         <ThemeProvider>
           <ContentProvider>
             <SmoothScrollProvider>
-              <div className="flex flex-col min-h-dvh items-center justify-center z-0 relative">
+              <div className="flex flex-col min-h-svh items-center justify-center z-0 relative">
 
                 <Navbar />
-                <Watermark />
+                {/* <Watermark /> */}
 
                 <main className="grow select-none">
                   {children}

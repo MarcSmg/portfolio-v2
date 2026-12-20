@@ -220,6 +220,10 @@ html.light {
 --------------------------------------------------------------------------- */
 html {
   background: var(--ui-dark);
+  /* Lenis drives scroll position virtually; the browser's own scroll anchoring
+     (auto-adjusting scrollTop to compensate for layout shifts) fights it, most
+     noticeably as a jump when you reverse scroll direction and stop. */
+  overflow-anchor: none;
 }
 
 body {

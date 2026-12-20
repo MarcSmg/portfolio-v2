@@ -108,9 +108,9 @@ export default function ProjectsCarousel({ projects, onOpenDetails }: ProjectsCa
         ref={wrapperRef}
         data-projects-carousel
         className="relative hidden w-full md:block"
-        style={{ height: `calc(100vh + ${maxIndex * SCROLL_PER_PROJECT_VH}vh)` }}
+        style={{ height: `calc(100svh + ${maxIndex * SCROLL_PER_PROJECT_VH}svh)` }}
       >
-        <div ref={stageRef} className="sticky top-0 flex h-screen w-full items-stretch gap-8 overflow-hidden">
+        <div ref={stageRef} className="sticky top-0 flex h-svh w-full items-stretch gap-8 overflow-hidden">
           {/* Image track: taller than the stage, scrolls bottom-to-top, clipped by this viewport */}
           <div className="relative h-full shrink-0 overflow-hidden" style={{ width: imageW }}>
             <motion.div style={{ y: trackY }} className="absolute inset-x-0 top-0 flex flex-col gap-6">
@@ -223,7 +223,7 @@ function MobileTrack({ projects, onOpenDetails }: ProjectsCarouselProps) {
       data-projects-mobile
       className="relative md:hidden"
     >
-      <div ref={stageRef} className="flex flex-col gap-10 top-0 w-full items-center overflow-hidden">
+      <div ref={stageRef} className="flex flex-col gap-10 top-0 w-full items-center md:overflow-hidden">
           {projects.map((p) => (
             <div key={p.slug} className="flex-none">
               <ProjectCard
