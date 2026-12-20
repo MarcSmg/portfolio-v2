@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useInView(threshold = 0.2) {
+export function useInView(threshold = 0.2, once = false) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -9,17 +9,18 @@ export function useInView(threshold = 0.2) {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-        } else {
+          // Latch on first appearance: stay visible even when scrolled past.
+          if (once) observer.disconnect();
+        } else if (!once) {
           setIsVisible(false);
         }
-        // observer.disconnect();
       },
       { threshold }
     );
 
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, once]);
 
   return { ref, isVisible };
 }
