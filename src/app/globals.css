@@ -61,8 +61,8 @@
    shadcn/ui token bindings
 --------------------------------------------------------------------------- */
 @theme inline {
-  --font-heading: var(--font-work-sans), system-ui, sans-serif;
-  --font-sans: var(--font-work-sans), system-ui, sans-serif;
+  --font-heading: var(--font-outfit), system-ui, sans-serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -107,7 +107,7 @@
 /* ---------------------------------------------------------------------------
    Theme variable values
 --------------------------------------------------------------------------- */
-:root {
+:root, .dark {
   /* Brand */
   --brand: #478cfb;          /* Main identity color */
   --brand-muted: #656567;    /* Soft backgrounds / hover */
@@ -122,7 +122,7 @@
   --ui-surface: #343537;     /* Card / sidebar background */
   --ui-surface-dark: #282727;
   --ui-border: #868d93;      /* Dividers / inputs */
-  --ui-dark: #191919;
+  --ui-dark: #151515;
   --ui-text: #ece8e8;        /* Global text color */
 
   /* shadcn/ui */
@@ -203,6 +203,16 @@ html.light {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /* --ui-* overrides alone don't reach descendants: --color-ui-* (what the
+     utilities actually read) is only ever computed once at :root/:host, so
+     a nested .dark must override the --color-ui-* variables directly. */
+  --color-ui-bg: #1f1f1f;
+  --color-ui-surface: #343537;
+  --color-ui-surface-dark: #282727;
+  --color-ui-border: #868d93;
+  --color-ui-dark: #151515;
+  --color-ui-text: #ece8e8;
 }
 
 /* ---------------------------------------------------------------------------
@@ -214,8 +224,8 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-work-sans), system-ui, sans-serif;
-  background: linear-gradient(to right, var(--ui-surface-dark), var(--ui-bg));
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  background: var(--ui-bg);
   overscroll-behavior: none;
   overflow-x: hidden;
 }
