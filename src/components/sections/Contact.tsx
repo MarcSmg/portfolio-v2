@@ -23,13 +23,6 @@ const Contact = () => {
 
   return (
     <section id="contact" className="dark relative flex flex-col justify-center min-h-[90dvh] bg-ui-dark rounded-2xl px-5 py-5 md:px-5 lg:px-20 md:py-20 w-full mb-2 md:mb-5">
-      <Noise
-        patternSize={400}
-        patternScaleX={1}
-        patternScaleY={1}
-        patternRefreshInterval={2}
-        patternAlpha={12}
-      />
       <div className="flex">
         <ScrollFloat containerClassName="flex flex-col gap-1 lg:text-[4.6rem]">{contactContent.callToAction.question}<span className="mb-10 text-brand inline-block w-fit">{contactContent.callToAction.action}</span></ScrollFloat>
       </div>

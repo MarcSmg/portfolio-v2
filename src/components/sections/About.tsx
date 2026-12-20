@@ -47,7 +47,7 @@ const About = () => {
                 <TextAnimate as="span" by="word" animation="blurInUp" duration={0.5} delay={0.1} once className="block text-brand text-2xl font-bold mb-2">
                   Engineering & Leadership
                 </TextAnimate>
-                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.2} once className="font-normal text-xl leading-relaxed">
+                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.2} once className="font-normal text-lg leading-relaxed">
                   {aboutContent.engineering}
                 </TextAnimate>
               </div>
@@ -60,7 +60,7 @@ const About = () => {
                 <TextAnimate as="span" by="word" animation="blurInUp" duration={0.5} once className="block text-brand text-2xl font-bold mb-2">
                   Applied AI & Research
                 </TextAnimate>
-                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.1} once className="font-normal text-xl leading-relaxed">
+                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.1} once className="font-normal text-lg leading-relaxed">
                   {aboutContent.research}
                 </TextAnimate>
               </div>
@@ -73,7 +73,7 @@ const About = () => {
                 <TextAnimate as="span" by="word" animation="blurInUp" duration={0.5} once className="block text-brand text-2xl font-bold mb-2">
                   Products & Projects
                 </TextAnimate>
-                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.1} once className="font-normal text-xl leading-relaxed">
+                <TextAnimate as="p" by="word" animation="blurInUp" duration={0.6} delay={0.1} once className="font-normal text-lg leading-relaxed">
                   {aboutContent.projects}
                 </TextAnimate>
               </div>

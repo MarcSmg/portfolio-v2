@@ -6,12 +6,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "@/context/ThemeContext";
 import { useContent } from "@/context/ContentContext";
 import ProjectImage from "./ProjectImage";
-import { TextAnimate } from "../magicui/text-animate";
-
-// Content strings are multi-line template literals (indentation + line breaks baked in).
-// TextAnimate's word-splitter renders literal whitespace runs as `white-space: pre` spans,
-// so those embedded newlines/indents show up as real gaps unless collapsed first.
-const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type ProjectDetailsProps = {
   project: ProjectContent;
@@ -77,7 +71,7 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.3 }}
           className={`
-            fixed inset-0 my-2 mx-2 flex flex-col z-70 px-5 py-10
+            fixed inset-0 my-2 mx-2 flex flex-col z-70 px-5 py-5
             rounded-2xl
             shadow-lg/50 bg-ui-surface-dark
             //md:inset-20 md:px-20
@@ -115,9 +109,10 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
             />
           </button>
 
+          <div className="relative flex flex-col min-h-0 flex-1">
           <div
             data-lenis-prevent
-            className="flex flex-col [box-shadow:inset_0_24px_48px_var(--color-ui-surface-dark),inset_0_-24px_48px_var(--color-ui-surface-dark)] text-justify overflow-auto no-scrollbar scroll-smooth"
+            className="h-full flex flex-col py-5 md:py-10 text-justify overflow-auto no-scrollbar scroll-smooth"
           >
 
             <h1 className="text-left mb-5">{project.name}</h1>
@@ -153,17 +148,11 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
                 <ProjectImage project={project} file="image-1.png" className="object-cover rounded-lg" sizes="(max-width: 767px) 100vw, 50vw" />
               </div>
             </div>
-            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
-              {oneLine(project.description)}
-            </TextAnimate>
+            <p className="mb-5">{project.description}</p>
             <h3 className="font-bold mb-5">{labels.why}</h3>
-            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
-              {oneLine(project.problem)}
-            </TextAnimate>
+            <p className="mb-5">{project.problem}</p>
             <h3 className="font-bold mb-5">{labels.product}</h3>
-            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
-              {oneLine(project.solution)}
-            </TextAnimate>
+            <p className="mb-5">{project.solution}</p>
 
             {project.features && project.features.length > 0 && (
               <>
@@ -189,12 +178,10 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
                 <div className="flex flex-col gap-5 mb-5">
                   {project.challenges.map(({ challenge, resolution }) => (
                     <div key={challenge}>
-                      <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="font-semibold mb-1">
-                        {oneLine(challenge)}
-                      </TextAnimate>
+                      <p className="font-semibold mb-1">{challenge}</p>
                       <p className="text-ui-text/80">
                         <span className={` ${accentTextStyle} font-semibold`}>{labels.solution}</span>
-                        {oneLine(resolution)}
+                        {resolution}
                       </p>
                     </div>
                   ))}
@@ -202,10 +189,14 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
               </>
             )}
 
-            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
-              {oneLine(project.endline)}
-            </TextAnimate>
+            <p className="mb-5">{project.endline}</p>
           </div>
+          </div>
+
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-10 [background:linear-gradient(to_bottom,var(--color-ui-surface-dark),rgb(from_var(--color-ui-surface-dark)_r_g_b/0)_50px,rgb(from_var(--color-ui-surface-dark)_r_g_b/0)_calc(100%-50px),var(--color-ui-surface-dark))]"
+          />
 
         </motion.div>
       </>

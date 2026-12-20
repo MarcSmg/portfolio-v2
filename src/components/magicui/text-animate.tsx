@@ -424,6 +424,14 @@ const TextAnimateBase = ({
   return (
     <AnimatePresence mode="popLayout">
       <MotionComponent
+        // Forces a full remount (this element + every segment span) whenever the text
+        // itself changes — e.g. a language switch. Without this, segments that happen to
+        // share a key across the change (notably the " " spaces, identical regardless of
+        // language) don't remount, so they keep their already-animated-in opacity, while
+        // segments with new content (the words) mount fresh — but since the parent's
+        // whileInView/animate value didn't change, Framer never replays the enter
+        // transition for those new children, leaving them stuck at their hidden state.
+        key={children}
         variants={finalVariants.container as Variants}
         initial="hidden"
         whileInView={startOnView ? "show" : undefined}

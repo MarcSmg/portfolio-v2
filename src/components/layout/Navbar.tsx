@@ -92,7 +92,7 @@ const Navbar = () => {
 
       {/* Mobile full-screen overlay — rendered before top bar so top bar stays on top */}
       <div
-        className="lg:hidden fixed inset-0 h-[95dvh] m-2 rounded-2xl overflow-hidden flex flex-col items-center justify-center"
+        className="lg:hidden fixed inset-0 h-[98dvh] m-2 rounded-2xl overflow-hidden flex flex-col items-center justify-center"
         style={{
           clipPath: open
             ? "circle(200vmax at calc(100% - 2rem) 2rem)"
