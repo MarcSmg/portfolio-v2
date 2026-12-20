@@ -3,6 +3,7 @@
 import { SkillObject } from '@/content/types'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
+import { useLenis } from 'lenis/react'
 import Icon from '../ui/Icon';
 
 export interface SkillCategory {
@@ -10,7 +11,7 @@ export interface SkillCategory {
   skills: SkillObject[];
 }
 
-interface RadialLayoutProps {
+interface SkillsWheelProps {
   categories: SkillCategory[];
   /** Small heading above the category menu */
   menuTitle?: string;
@@ -29,11 +30,11 @@ interface RadialLayoutProps {
 // Everything is computed from the scroll position, so scrolling back up replays it
 // in reverse.
 
-const SCROLL_PER_SKILL_VH = 200; // page scroll (vh) to turn a ring by one skill
+const SCROLL_PER_SKILL_VH = 80; // page scroll (vh) to turn a ring by one skill
 const HOLD_VH = 40;             // page scroll (vh) a ring stays still on its first and on its last skill
 const ARRIVAL_SPIN_VH = 120;     // page scroll (vh) for the chain's turn around the ring after the S
 const EXIT_SPIN_VH = 120;        // page scroll (vh) for the full turn a ring makes, fading out, before the next S
-const TRANSITION_VH = 200;      // extra page scroll (vh) for the snake between two rings
+const TRANSITION_VH = 100;      // extra page scroll (vh) for the snake between two rings
 const SMOOTHING_MS = 90;        // follow-lag behind the scroll position
 const RADIUS = 0.36;            // ring radius as a share of the stage's smaller side
 const ICON_SIZE = 24;           // base Icon size (Tailwind units, 24 = 6rem)
@@ -53,7 +54,7 @@ const smooth = (t: number) => { const c = clamp01(t); return c * c * (3 - 2 * c)
 const ringScale = (angle: number) =>
   MIN_SCALE + (MAX_SCALE - MIN_SCALE) * Math.pow((1 + Math.cos(angle)) / 2, FALLOFF);
 
-export const RadialLayout = ({ categories, menuTitle = 'Categories' }: RadialLayoutProps) => {
+export const SkillsWheel = ({ categories, menuTitle = 'Categories' }: SkillsWheelProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const wheelRefs = useRef<(HTMLDivElement | null)[]>([]);    // tall wrapper of each ring
   const stageRefs = useRef<(HTMLDivElement | null)[]>([]);    // sticky stage of each ring
@@ -62,6 +63,7 @@ export const RadialLayout = ({ categories, menuTitle = 'Categories' }: RadialLay
   const ringRefs = useRef<(HTMLDivElement | null)[][]>([]);   // [category][skill] on the rings
   const snakeRefs = useRef<(HTMLDivElement | null)[][]>([]);  // [category][skill] in the chains
   const menuRef = useRef<HTMLUListElement>(null);
+  const lenis = useLenis();
 
   const [focus, setFocus] = useState<number[]>(() => categories.map(() => 0)); // skill in focus per ring
   const [activeCat, setActiveCat] = useState(0);
@@ -271,7 +273,8 @@ export const RadialLayout = ({ categories, menuTitle = 'Categories' }: RadialLay
     if (!container || !wheel) return;
     const spin = c > 0 ? (ARRIVAL_SPIN_VH / 100) * window.innerHeight : 0; // land after the arrival turn
     const top = container.getBoundingClientRect().top + window.scrollY + wheel.offsetTop + spin;
-    window.scrollTo({ top, behavior: 'smooth' });
+    if (lenis) lenis.scrollTo(top);
+    else window.scrollTo({ top, behavior: 'smooth' });
   };
 
   return (
@@ -351,16 +354,16 @@ export const RadialLayout = ({ categories, menuTitle = 'Categories' }: RadialLay
           a single scrollable row at the bottom on phones. */}
       <nav
         aria-label={menuTitle}
-        className="fixed inset-x-4 bottom-6 z-20 transition-opacity duration-300 md:inset-x-auto md:bottom-auto md:left-0 md:top-1/2 md:w-fit md:min-w-60 md:-translate-y-1/2"
+        className="fixed inset-x-4 top-20 z-20 transition-opacity duration-300 md:inset-x-auto md:bottom-auto md:left-0 md:top-1/2 md:w-fit md:min-w-60 md:-translate-y-1/2"
         style={{ opacity: menuVisible ? 1 : 0, pointerEvents: menuVisible ? 'auto' : 'none' }}
       >
-        <p className="mb-2 hidden text-xs font-medium text-brand md:block md:pl-6">{menuTitle}</p>
+        {/* <p className="mb-2 hidden text-xs font-medium text-brand md:block md:pl-6">{menuTitle}</p> */}
         <ul ref={menuRef} className="flex overflow-x-auto no-scrollbar md:block md:overflow-visible">
           {categories.map((c, i) => {
             const isActive = i === activeCat;
             const tone = isActive ? 'text-brand' : 'text-ui-text/60 group-hover:text-ui-text';
             return (
-              <li key={c.label} className="flex-none border-ui-border first:border-l-0 max-md:border-l md:border-t md:last:border-b">
+              <li key={c.label} className="flex-none border-ui-border first:border-l-0 first:border-t-0 max-md:border-l md:border-t">
                 <button
                   onClick={() => goTo(i)}
                   aria-current={isActive ? 'true' : undefined}

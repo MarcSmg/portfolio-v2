@@ -4,7 +4,7 @@ import { useInView } from "@/hooks/useInVIew";
 import { useContent } from "../../context/ContentContext"
 import SkillCard from "../skill/SkillCard";
 import SectionTitle from "../ui/SectionTitle";
-import { RadialLayout, type SkillCategory } from "../skill/RadialLayout";
+import { SkillsWheel, type SkillCategory } from "../skill/SkillsWheel";
 
 const Skills = () => {
   const { content, language } = useContent();
@@ -28,8 +28,8 @@ const Skills = () => {
   return (
     <section id="skills" className=" flex flex-col w-full mb-100 ">
 
-      <SectionTitle plain="Tools &" highlight="Skills"/>
-      <RadialLayout categories={categories} menuTitle={language === "fr" ? "Catégories" : "Categories"} />
+      <SectionTitle plain={language === "fr" ? "Outils &" : "Tools &"} highlight={language === "fr" ? "Compétences" : "Skills"}/>
+      <SkillsWheel categories={categories} menuTitle={language === "fr" ? "Catégories" : "Categories"} />
 
       {/* <div className="flex flex-col p-3">
         <div >
