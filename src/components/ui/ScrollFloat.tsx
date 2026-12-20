@@ -144,7 +144,10 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
           scroller,
           start: () => (isUsingDefaultStart && isMobileViewport() ? mobileScrollStart : scrollStart),
           end: () => (isUsingDefaultEnd && isMobileViewport() ? mobileScrollEnd : scrollEnd),
-          scrub: 0.4,
+          // A numeric scrub adds its own lag on top of Lenis's virtual scroll easing —
+          // scrub: true ties the tween exactly to scroll position instead, so Lenis stays
+          // the only source of smoothing.
+          scrub: true,
           invalidateOnRefresh: true
         }
       }
