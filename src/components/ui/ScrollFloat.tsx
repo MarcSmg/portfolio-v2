@@ -17,7 +17,7 @@ interface ScrollFloatProps {
   stagger?: number;
 }
 
-const defaultScrollStart = 'center bottom+=50%';
+const defaultScrollStart = 'center bottom+=20%';
 const defaultScrollEnd = 'bottom bottom-=40%';
 const mobileScrollStart = 'top 85%';
 const mobileScrollEnd = 'bottom 55%';
@@ -100,11 +100,11 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
   children,
   scrollContainerRef,
   containerClassName = '',
-  animationDuration = 1,
+  animationDuration = 1.5,
   ease = 'power3.inOut',
   scrollStart = defaultScrollStart,
   scrollEnd = defaultScrollEnd,
-  stagger = 0.03
+  stagger = 0.3
 }) => {
   const containerRef = useRef<HTMLHeadingElement>(null);
 
@@ -159,7 +159,7 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
       animation.scrollTrigger?.kill();
       animation.kill();
     };
-  }, [scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger]);
+  }, [scrollContainerRef, animationDuration, ease, scrollStart, scrollEnd, stagger, splitText]);
 
   return (
     <h1 ref={containerRef} className={`overflow-hidden ${containerClassName}`}>

@@ -4,8 +4,7 @@ import type { HeroContent } from "../types";
 
 export const heroContent: HeroContent = {
     name: "Marc DOSSA",
-    role: "Software Engineer",
-    tagline: "Building thoughtful web applications",
-    summary:
-    "Focused on clean systems, user experience, and performance."
+    role: "Développeur logiciel, apprentissage automatique appliqué",
+    tagline: "Je conçois des produits web et les modèles d'apprentissage automatique qui les font fonctionner.",
+    summary: "Je forme actuellement des modèles de séquence pour la prédiction d'accords."
 }

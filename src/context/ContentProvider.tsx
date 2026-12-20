@@ -1,6 +1,6 @@
 "use client"
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { ContentContext } from "./ContentContext"
 import { contentByLang, type Language } from "../content/resolver";
 
@@ -25,6 +25,11 @@ const subscribeToLanguage = (callback: () => void) => {
 
 export function ContentProvider({children}: {children: React.ReactNode}) {
     const language = useSyncExternalStore(subscribeToLanguage, getStoredLanguage, () => defaultLanguage);
+
+    // Keep <html lang> in sync — it's set statically in the server-rendered layout.
+    useEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
 
     const changeLanguage = (lang: Language) => {
         localStorage.setItem(languageStorageKey, lang);

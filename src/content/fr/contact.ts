@@ -2,12 +2,12 @@ import type { ContactContent } from "../types";
 
 export const contactContent: ContactContent = {
     callToAction: {
-        question: "Interested in working together?",
-        action: "Let's talk."
+        question: "Envie de travailler ensemble ?",
+        action: "Discutons-en."
     },
-    email: "dossagaby@gmail.com",
+    email: "mailto:dossagaby@gmail.com",
     phone: "+2290164047557",
-    whatsapp: "https://wa.me/64047557",
+    whatsapp: "https://wa.me/+22964047557",
     github: "https://github.com/MarcSmg",
     linkedin: "https://www.linkedin.com/in/gaby-dossa-53a624336/"
 };

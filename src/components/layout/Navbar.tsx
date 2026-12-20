@@ -3,24 +3,40 @@
 import NavLink from "./NavLink"
 import { House, Presentation, BookOpenText, BrainCircuit, Mail } from "lucide-react"
 import { Fragment, useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { handleScrollIntoView } from "@/utils/handleScrollIntoView";
 import Image from "next/image";
 import { SpaceBackground } from "@/components/ui/SpaceBackground";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import LanguageToggle from "@/components/ui/LanguageToggle";
+import { useContent } from "@/context/ContentContext";
 
-const navLinks = [
-  { href: "#hero", icon: <House size={28} />, label: "HOME" },
-  { href: "#projects", icon: <Presentation size={28} />, label: "PROJECTS" },
-  { href: "#about", icon: <BookOpenText size={28} />, label: "ABOUT ME" },
-  { href: "#skills", icon: <BrainCircuit size={28} />, label: "SKILLS" },
-  { href: "#contact", icon: <Mail size={28} />, label: "CONTACT" },
-];
+const navLabels = {
+  en: { home: "HOME", projects: "PROJECTS", about: "ABOUT ME", skills: "SKILLS", contact: "CONTACT" },
+  fr: { home: "ACCUEIL", projects: "PROJETS", about: "À PROPOS", skills: "COMPÉTENCES", contact: "CONTACT" },
+};
+
+const navLabelsSentenceCase = {
+  en: { home: "Home", projects: "Projects", about: "About Me", skills: "Skills", contact: "Contact" },
+  fr: { home: "Accueil", projects: "Projets", about: "À propos", skills: "Compétences", contact: "Contact" },
+};
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const lastScrollY = useRef(0);
   const isThrottled = useRef(false);
+  const { language } = useContent();
+  const labels = navLabels[language];
+  const labelsSentenceCase = navLabelsSentenceCase[language];
+  const navLinks = [
+    { href: "#hero", icon: <House size={28} />, label: labels.home },
+    { href: "#projects", icon: <Presentation size={28} />, label: labels.projects },
+    { href: "#about", icon: <BookOpenText size={28} />, label: labels.about },
+    { href: "#skills", icon: <BrainCircuit size={28} />, label: labels.skills },
+    { href: "#contact", icon: <Mail size={28} />, label: labels.contact },
+  ];
+  const lenis = useLenis();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -50,19 +66,20 @@ const Navbar = () => {
     e.preventDefault();
     setOpen(false);
     document.body.style.overflow = "";
-    setTimeout(() => handleScrollIntoView(e, href), 350);
+    setTimeout(() => handleScrollIntoView(e, href, lenis), 350);
   };
 
   return (
     <nav className={`flex w-full fixed top-0 z-50 justify-center ${visible ? "animate-fade-in-down" : "animate-fade-out-up"}`}>
 
       {/* Desktop Menu */}
-      <div className="hidden items-center top-0 mt-5 px-2 py-2 rounded-xl gap-5 justify-between shadow-lg bg-ui-surface lg:flex">
-        <NavLink url="#hero"><House size={20} />Home</NavLink>
-        <NavLink url="#projects"><Presentation size={20} />Projects</NavLink>
-        <NavLink url="#about"><BookOpenText size={20} />About Me</NavLink>
-        <NavLink url="#skills"><BrainCircuit size={20} />Skills</NavLink>
-        <NavLink url="#contact"><Mail size={20} />Contact</NavLink>
+      <div className="hidden items-center top-0 mt-5 px-2 pr-4 py-2 rounded-xl gap-5 justify-between shadow-lg bg-ui-surface lg:flex">
+        <NavLink url="#hero"><House size={20} />{labelsSentenceCase.home}</NavLink>
+        <NavLink url="#projects"><Presentation size={20} />{labelsSentenceCase.projects}</NavLink>
+        <NavLink url="#about"><BookOpenText size={20} />{labelsSentenceCase.about}</NavLink>
+        <NavLink url="#skills"><BrainCircuit size={20} />{labelsSentenceCase.skills}</NavLink>
+        <NavLink url="#contact"><Mail size={20} />{labelsSentenceCase.contact}</NavLink>
+        <LanguageToggle />
         <ThemeToggle />
       </div>
 
@@ -109,6 +126,7 @@ const Navbar = () => {
       <div className="bg-ui-surface mx-auto flex w-full items-center justify-between px-5 py-5 lg:hidden">
         <Image src="/icons/watermark-full.svg" alt="Logo" width={128} height={64} className="w-32 h-auto" />
         <div className="flex items-center gap-2">
+          {!open && <LanguageToggle size={16} />}
           {!open && <ThemeToggle size={24} />}
           <button
             className="p-3 cursor-pointer rounded-lg hover:bg-brand-muted/50 focus:outline-none focus-visible:ring focus-visible:ring-zinc-500 transition-all duration-200"

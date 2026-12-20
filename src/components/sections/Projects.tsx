@@ -10,7 +10,7 @@ import SectionTitle from "../ui/SectionTitle";
 import { useInView } from "@/hooks/useInVIew";
 
 const Projects = () => {
-  const { content } = useContent();
+  const { content, language } = useContent();
   const projectsContent = content.projectsContent;
 
   const [activeProject, setActiveProject] = useState<string>("");
@@ -20,7 +20,7 @@ const Projects = () => {
 
   return (
     <section id="projects" className=" flex flex-col mb-40 scroll-m-10 md:mb-200">
-      <SectionTitle plain="Recent" highlight="Projects" />
+      <SectionTitle plain={language === "fr" ? "Projets" : "Recent"} highlight={language === "fr" ? "récents" : "Projects"} />
       <AnimatePresence>
         <motion.div ref={ref} className="max-w-400 relative flex">
           {/* <MagicBento

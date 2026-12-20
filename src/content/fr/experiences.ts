@@ -2,13 +2,13 @@ import type { ExperienceContent } from "../types";
 
 export const experiencesContent: ExperienceContent[] = [
     {
-        role: "Software Engineering Intern",
+        role: "Stagiaire en ingénierie logicielle",
         company: "BioLife Tech",
-        period: "July - August 2024",
-        summary: "Worked on web tools such as Vue.js and axios to create interactive user interfaces and integrate RESTful APIs.",
+        period: "Juillet – août 2024",
+        summary: "Développement d'interfaces utilisateur interactives avec des outils comme Vue.js et axios, et intégration d'API REST.",
         highlights: [
-            "Built reusable UI components",
-            "Collaborated with senior engineers",
+            "Création de composants d'interface réutilisables",
+            "Collaboration avec des ingénieurs seniors",
         ]
     }
 ];
