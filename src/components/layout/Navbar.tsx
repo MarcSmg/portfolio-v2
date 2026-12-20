@@ -130,11 +130,25 @@ const Navbar = () => {
       </div>
 
       {/* Mobile top bar — rendered after overlay so it stays above */}
-      <div className="bg-ui-surface mx-auto flex w-full items-center justify-between px-5 py-5 lg:hidden">
-        <Image src="/icons/watermark-full.svg" alt="Logo" width={128} height={64} className="w-32 h-auto" />
+      <div className="bg-ui-surface mx-auto flex w-full items-center justify-between px-2 py-2 lg:hidden">
+        <a href="#hero" aria-label={labelsSentenceCase.home} onClick={(e) => handleLinkClick(e, "#hero")}>
+          <Image src="/icons/watermark-full.svg" alt="Logo" width={128} height={64} className="w-32 h-auto" />
+        </a>
         <div className="flex items-center gap-2">
-          {!open && <LanguageToggle size={16} />}
-          {!open && <ThemeToggle size={24} />}
+          <div
+            className="flex items-center gap-2"
+            style={{
+              opacity: open ? 0 : 1,
+              pointerEvents: open ? "none" : "auto",
+              // Hide instantly when the menu opens, but wait until the overlay has nearly
+              // finished its 1.1s clip-path close before fading back in — otherwise they
+              // pop back over the still-visible (shrinking) overlay as soon as `open` flips.
+              transition: open ? "opacity 0.2s ease" : "opacity 0.3s ease 0.9s",
+            }}
+          >
+            <LanguageToggle size={16} />
+            <ThemeToggle size={24} />
+          </div>
           <button
             className="p-3 cursor-pointer rounded-lg hover:bg-brand-muted/50 focus:outline-none focus-visible:ring focus-visible:ring-zinc-500 transition-all duration-200"
             aria-expanded={open}

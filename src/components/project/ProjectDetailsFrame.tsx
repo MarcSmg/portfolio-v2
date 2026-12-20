@@ -6,6 +6,12 @@ import { motion, AnimatePresence } from "motion/react";
 import { useTheme } from "@/context/ThemeContext";
 import { useContent } from "@/context/ContentContext";
 import ProjectImage from "./ProjectImage";
+import { TextAnimate } from "../magicui/text-animate";
+
+// Content strings are multi-line template literals (indentation + line breaks baked in).
+// TextAnimate's word-splitter renders literal whitespace runs as `white-space: pre` spans,
+// so those embedded newlines/indents show up as real gaps unless collapsed first.
+const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type ProjectDetailsProps = {
   project: ProjectContent;
@@ -71,7 +77,7 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.3 }}
           className={`
-            fixed inset-0 my-5 mx-5 flex flex-col z-70 px-5 py-10
+            fixed inset-0 my-2 mx-2 flex flex-col z-70 px-5 py-10
             rounded-2xl
             shadow-lg/50 bg-ui-surface-dark
             //md:inset-20 md:px-20
@@ -147,11 +153,17 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
                 <ProjectImage project={project} file="image-1.png" className="object-cover rounded-lg" sizes="(max-width: 767px) 100vw, 50vw" />
               </div>
             </div>
-            <p className="mb-5">{project.description}</p>
+            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
+              {oneLine(project.description)}
+            </TextAnimate>
             <h3 className="font-bold mb-5">{labels.why}</h3>
-            <p className="mb-5">{project.problem}</p>
+            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
+              {oneLine(project.problem)}
+            </TextAnimate>
             <h3 className="font-bold mb-5">{labels.product}</h3>
-            <p className="mb-5">{project.solution}</p>
+            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
+              {oneLine(project.solution)}
+            </TextAnimate>
 
             {project.features && project.features.length > 0 && (
               <>
@@ -177,10 +189,12 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
                 <div className="flex flex-col gap-5 mb-5">
                   {project.challenges.map(({ challenge, resolution }) => (
                     <div key={challenge}>
-                      <p className="font-semibold mb-1">{challenge}</p>
+                      <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="font-semibold mb-1">
+                        {oneLine(challenge)}
+                      </TextAnimate>
                       <p className="text-ui-text/80">
                         <span className={` ${accentTextStyle} font-semibold`}>{labels.solution}</span>
-                        {resolution}
+                        {oneLine(resolution)}
                       </p>
                     </div>
                   ))}
@@ -188,7 +202,9 @@ export const ProjectDetailsFrame = ({ project, isVisible, onClose }: ProjectDeta
               </>
             )}
 
-            <p className="mb-5">{project.endline}</p>
+            <TextAnimate as="p" by="line" animation="blurInUp" duration={0.6} once className="mb-5">
+              {oneLine(project.endline)}
+            </TextAnimate>
           </div>
 
         </motion.div>

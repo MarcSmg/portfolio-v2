@@ -22,7 +22,7 @@ const ProjectCard = ({ project, onOpenDetails, isContainerVisible }: ProjectProp
         relative overflow-hidden
         w-full h-full
         bg-ui-surface rounded-2xl
-        shadow-brand-emphasis
+        shadow-lg
         hover:-translate-y-1/ transition-all duration-300
         `}
       onMouseEnter={() => setIsHovered(true)}
