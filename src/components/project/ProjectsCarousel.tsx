@@ -145,14 +145,14 @@ export default function ProjectsCarousel({ projects, onOpenDetails }: ProjectsCa
           </div>
 
           {/* Position dots */}
-          <div className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3">
+          <div className="absolute bottom-6 right-1/2 flex translate-x-1/2 items-center gap-3">
             {projects.map((project, i) => (
               <button
                 key={project.slug}
                 onClick={() => goTo(i)}
                 aria-label={`Show ${project.name}`}
                 aria-current={i === active}
-                className={`w-2.5 rounded-full transition-all duration-300 ${i === active ? 'h-8 bg-brand' : 'h-2.5 bg-brand-muted/50 hover:bg-brand-muted'}`}
+                className={`h-2.5 rounded-full transition-all duration-300 ${i === active ? 'w-8 bg-brand' : 'w-2.5 bg-brand-muted/50 hover:bg-brand-muted'}`}
               />
             ))}
           </div>
